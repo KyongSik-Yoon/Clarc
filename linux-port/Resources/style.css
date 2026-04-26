@@ -1,0 +1,100 @@
+/*
+ * GTK CSS port of Packages/ClarcCore/Theme/ClaudeTheme.swift.
+ *
+ * libadwaita resolves these classes against its own design tokens, so the
+ * palette below intentionally mirrors the macOS color names. Dark-mode
+ * overrides go in the @media block at the bottom; libadwaita switches the
+ * preferred-color-scheme media query automatically based on the user's
+ * gsettings preference (works on Hyprland via gsettings or on GNOME via
+ * Settings -> Appearance).
+ */
+
+/* ----- Base palette ----- */
+:root {
+    --clarc-accent: #D97757;
+    --clarc-accent-subtle: #FBEEE6;
+    --clarc-background: #FAF9F7;
+    --clarc-surface: #FFFFFF;
+    --clarc-surface-elevated: #F4F2EE;
+    --clarc-text-primary: #262624;
+    --clarc-text-secondary: #5C5B57;
+    --clarc-border: rgba(38, 38, 36, 0.08);
+}
+
+/* ----- Window chrome ----- */
+.clarc-chat-root {
+    background-color: var(--clarc-background);
+}
+
+.clarc-input-bar {
+    background-color: var(--clarc-surface-elevated);
+    border-top: 1px solid var(--clarc-border);
+}
+
+.clarc-status-line {
+    background-color: var(--clarc-surface-elevated);
+    border-top: 1px solid var(--clarc-border);
+    font-size: 11px;
+}
+
+/* ----- Input field (pill shape from macOS) ----- */
+.clarc-input entry,
+entry.clarc-input {
+    border-radius: 20px;
+    padding: 8px 14px;
+    background-color: var(--clarc-surface);
+    border: 1px solid var(--clarc-border);
+}
+
+entry.clarc-input:focus {
+    border-color: var(--clarc-accent);
+    box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.25);
+}
+
+/* ----- Chat bubbles ----- */
+.clarc-bubble-user {
+    background-color: var(--clarc-accent);
+    color: white;
+    border-radius: 16px;
+    border-top-right-radius: 4px;  /* tail */
+    min-width: 0;
+}
+
+.clarc-bubble-assistant {
+    background-color: var(--clarc-surface);
+    color: var(--clarc-text-primary);
+    border-radius: 16px;
+    border-top-left-radius: 4px;   /* tail */
+    border: 1px solid var(--clarc-border);
+}
+
+/* ----- Suggested-action button gets the terracotta accent ----- */
+button.suggested-action {
+    background-color: var(--clarc-accent);
+    color: white;
+    border-radius: 999px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+}
+
+button.suggested-action:hover {
+    background-color: shade(#D97757, 0.9);
+}
+
+/* ----- Dark mode ----- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --clarc-background: #1F1E1B;
+        --clarc-surface: #2A2925;
+        --clarc-surface-elevated: #25241F;
+        --clarc-text-primary: #F2EFE8;
+        --clarc-text-secondary: #B5B0A4;
+        --clarc-border: rgba(242, 239, 232, 0.1);
+    }
+
+    .clarc-bubble-assistant {
+        background-color: var(--clarc-surface);
+        color: var(--clarc-text-primary);
+    }
+}
