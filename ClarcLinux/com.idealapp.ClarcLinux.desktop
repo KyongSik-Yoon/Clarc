@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Clarc
+Comment=Native Linux client for Claude Code
+Exec=clarc-linux
+Icon=com.idealapp.ClarcLinux
+Terminal=false
+Categories=Development;GTK;
+StartupNotify=true
+StartupWMClass=com.idealapp.ClarcLinux
